@@ -48,6 +48,10 @@
 - For a reusable correction or command-syntax lesson, find the existing owner before proposing a new rule or skill. Explain the proposed location and wait for approval before changing durable policy.
 - Keep product facts with their project, machine facts with their operating documentation, and personal preferences here. Do not create global skills from one-off incidents.
 
+## Machines
+
+- My machines and their aliases are described in `~/Developer/personal/vps-infra/inventory.md`. When I name a host or machine you do not recognize, read that file before asking.
+
 ## Optional integrations
 
 Use the [vault workflow](skills/vault-notes/SKILL.md) only when I request a vault update or explicitly supply an active vault workflow. Ordinary coding and read-only reviews do not authorize external note updates.
