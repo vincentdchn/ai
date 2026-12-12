@@ -39,7 +39,7 @@ A failed or unrun required check blocks commit and publication. An audit pass ca
 
 ## Keep authorization separate
 
-Follow the global [authorization policy](../../AGENTS.md). These boundaries also apply when this skill is installed alone:
+Follow the global [authorization policy](../../AGENTS.md#git--prs). It defines which Git steps low-impact work takes without asking. For other work, and when this skill is installed alone, these boundaries apply:
 
 - Plan approval authorizes implementation, not a commit.
 - Show the diff and verification before requesting explicit commit approval.
