@@ -39,7 +39,7 @@ A failed or unrun required check blocks the step it gates. An audit pass cannot 
 
 ## Keep authorization separate
 
-Follow the global [authorization policy](../../AGENTS.md#git--prs). If that policy is unavailable, use these defaults:
+Follow the [Git and pull request policy](../../rules/git.md). If that policy is unavailable, use these defaults:
 
 - Plan approval authorizes implementation, not a commit.
 - Show the diff and verification before requesting explicit commit approval.

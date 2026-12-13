@@ -32,4 +32,4 @@ Read `rule://writing-style`, or [the local writing policy](../../rules/writing-s
 
 Output only the PR body as plain Markdown. Do not wrap it in a code fence. If missing information prevents an honest draft, report the specific blocker instead.
 
-Drafting grants no commit or publication authority. For approval and check requirements, see [Git & PRs](../../AGENTS.md#git--prs).
+Drafting grants no commit or publication authority. For approval and check requirements, see the [Git and pull request policy](../../rules/git.md).

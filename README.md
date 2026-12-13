@@ -6,7 +6,8 @@ Personal instructions, writing skills, and reusable workflows for coding assista
 
 | Source | Owns |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Language, collaboration, review checkpoints, authorization, and learning |
+| [AGENTS.md](AGENTS.md) | Language, collaboration, review checkpoints, and learning |
+| [Git and pull request policy](rules/git.md) | Impact classification, Git authorization, and proposal PR mandates |
 | [Documentation conventions](rules/documentation.md) | Canonical sources, current-state docs, and code comments |
 | [Verification policy](rules/verification.md) | Evidence required before an implementation handoff |
 | [Writing policy](rules/writing-style.md) | Routing to the canonical writing skills and delegated-writer instructions |
@@ -54,5 +55,3 @@ Planning, domain-language, and tracker-setup skills are optional procedures, not
 ## Maintain one owner
 
 Keep personal preferences here, product facts in their project, and machine facts in operating documentation. Reuse an existing skill before adding another incident-derived recipe. Reference canonical policies instead of copying their rule catalogs into workflows.
-
-[Git & PRs](AGENTS.md#git--prs) defines which actions need approval. The [verification policy](rules/verification.md) defines which checks to run.
