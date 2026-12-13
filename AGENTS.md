@@ -6,7 +6,7 @@
 - Be extremely concise. Sacrifice grammar for the sake of concision. Give the result, then the next step. Give detail when I ask for it. No unsolicited recap of what you did.
 - Ask one unresolved decision at a time. Give 2 to 4 options and recommend one. Before asking, search the project, the conversation, and earlier decisions for the answer. If it exists, cite the source and act. Never ask what the repository, the thread, or an earlier decision already answers.
 - Work in agreed review steps. Finish a step, show the result and verification, then wait for my go before starting the next one. Internal tool calls do not need separate approval.
-- A go covers the action it names and its scope. Approving a plan does not authorize code. Approving a technology does not authorize its implementation. Approving a commit does not authorize a push. Approving one step does not authorize the next. If an action is not explicitly covered, ask. For low-impact work, [Git & PRs](#git--prs) lists the Git steps you take without a go.
+- A go covers the actions it names and their scope. Approving a plan does not authorize code. Approving a technology does not authorize its implementation. Approving a commit does not authorize a push. If an action is not covered, ask. Follow [Git & PRs](#git--prs) for standing authorization and proposal PR mandates.
 - For each review unit, present in this order: the behavior changed in one sentence; the mechanism in two or three sentences; the file reading order; the observed verification with its exact command; the next action requested. Never call a change compliant without having run the applicable writing and documentation checks.
 - An explanation request authorizes an explanation, not an implementation. A draft does not authorize publication.
 - Once I approve a step or ask for fixes, complete that scope and stop at its review boundary. Ask again only for a new decision, a scope change, a destructive action, or an unauthorized publication. Resume approved work after an interruption instead of restarting the approval loop.
@@ -32,12 +32,20 @@
 
 ## Git & PRs
 
-- Judge the impact of the task before each Git step. If the impact is unclear, apply the medium- and high-impact rules.
-- Low-impact work covers documentation, typo fixes, chores that change no product behavior, and tasks where I request full autonomy or a proposal PR. For this work, take these steps without asking: create a task branch, commit only the task's changes, push the branch, and open a proposal PR. I review, then merge or reject the PR on GitHub. Never merge it yourself.
-- Medium- and high-impact work covers product or behavior decisions, user-facing changes, architecture or schema changes, and anything that directly affects `main` or production. For this work, plan approval authorizes implementation, not commits or publication. Before committing, show the diff and verification, then wait for explicit approval of the change. After a commit, wait for an explicit go before starting the next step. Pushes and PR creation require explicit authorization for that publication step. The default is a commit on the current branch. A pull request is an explicit decision from me, never an automatic proposal.
-- Always get explicit approval before you force-push, rewrite history, drop uncommitted work, or push directly to `main`, whatever the impact of the task. Apply [Destructive operations](#destructive-operations).
-- At every impact level, a failed or unrun required check blocks commit and publication. Follow the [verification policy](rules/verification.md).
-- Read the project's branch naming convention before creating a branch. If none exists, ask for the format. For low-impact work, use `<commit-type>/<topic>` instead of asking.
+Classify the actual changes before each Git step. If more than one row applies, use the highest impact. If the impact is unclear, use the high-impact row. An authorization does not lower the impact.
+
+| Impact | Changes | Git authorization |
+| --- | --- | --- |
+| Low | Documentation, typo fixes, and chores that change no product behavior and do not meet a higher-impact row. | For authorized work, create a task branch, commit only the task's changes, push the branch, and open a proposal PR without asking. |
+| Medium | Product or behavior changes, including user-facing changes, that do not meet the high-impact row. | Follow an explicit proposal PR mandate for the agreed scope. Without that mandate, use the high-impact approval steps. |
+| High | Changes to authorization policy, CI or deployment configuration, credentials, authentication or data access, architecture or schema, or changes that directly affect `main` or production. | Show the diff and verification before requesting commit approval. Get separate approval for the commit, the push, and PR creation. Commit on the current branch unless I authorize another branch. |
+
+- For medium-impact work, a request to implement an agreed scope and open a PR authorizes the task branch, commits, push, and proposal PR. A request for full autonomy also counts if it explicitly includes publication. Plan approval alone grants no Git authorization.
+- After opening a PR under that mandate, fix only CI failures introduced by the change and push the fixes. Stop when all required CI checks pass on the latest PR commit. If a failure is unrelated to the change, stop and ask. Also stop and ask if the fix would expand the scope, raise the impact, change a required check, or require a product decision.
+- I review each proposal PR and decide whether to merge it. Never merge it or enable auto-merge.
+- Always get separate explicit approval before you force-push, rewrite history, drop uncommitted work, or push directly to `main`. Apply [Destructive operations](#destructive-operations).
+- Before each commit and publication step, pass every check required at that step. Checks that run only after publication must pass on the latest PR commit before merge. Follow the [verification policy](rules/verification.md).
+- Follow the project's branch naming convention. If none exists, use `<commit-type>/<topic>` for low-impact work or a proposal PR mandate. Otherwise, ask for the format.
 - Do not add co-author or AI-attribution footers. Follow the project's commit convention and PR template.
 
 ## Writing and documentation

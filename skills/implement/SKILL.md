@@ -35,11 +35,11 @@ Wait for plan approval before implementing. If the user already approved a plan,
 3. Fix findings within the approved scope. Rerun checks affected by each fix before claiming success.
 4. Present the diff, observed check results, review findings, and limitations.
 
-A failed or unrun required check blocks commit and publication. An audit pass cannot clear that block. Never weaken tests or checks to obtain a pass.
+A failed or unrun required check blocks the step it gates. An audit pass cannot clear that block. Never weaken tests or checks to obtain a pass.
 
 ## Keep authorization separate
 
-Follow the global [authorization policy](../../AGENTS.md#git--prs). For low-impact work, it lists the Git steps you take without asking. For other work, and when this skill is installed alone, these boundaries apply:
+Follow the global [authorization policy](../../AGENTS.md#git--prs). If that policy is unavailable, use these defaults:
 
 - Plan approval authorizes implementation, not a commit.
 - Show the diff and verification before requesting explicit commit approval.

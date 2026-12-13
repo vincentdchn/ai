@@ -55,4 +55,4 @@ Planning, domain-language, and tracker-setup skills are optional procedures, not
 
 Keep personal preferences here, product facts in their project, and machine facts in operating documentation. Reuse an existing skill before adding another incident-derived recipe. Reference canonical policies instead of copying their rule catalogs into workflows.
 
-For low-impact work, an agent commits, pushes, and opens a proposal PR without approval. Other work needs explicit approval before each commit and publication step. The complete boundaries live in [AGENTS.md](AGENTS.md#git--prs). Verification requirements live in the [verification policy](rules/verification.md).
+[Git & PRs](AGENTS.md#git--prs) defines which actions need approval. The [verification policy](rules/verification.md) defines which checks to run.

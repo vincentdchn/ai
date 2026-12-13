@@ -45,6 +45,6 @@ For each gate, report the exact command, working directory, status, attempts, an
 
 Keep check results separate from review findings. Report all gates passed only when every required applicable gate passed for the current changes.
 
-Return results without committing or publishing. A failed or unrun required gate blocks both, regardless of an audit verdict. Follow the global [authorization policy](../../AGENTS.md).
+Return results without committing or publishing. A failed or unrun check blocks only the step that requires it. An audit pass cannot clear that block. Follow [Git & PRs](../../AGENTS.md#git--prs) for approval and check requirements.
 
 Read `rule://writing-style` before reporting, or use [the local writing policy](../../rules/writing-style.md) when that URI is unavailable.
