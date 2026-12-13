@@ -1,0 +1,13 @@
+# Private skills synced by Claude Code (never commit)
+skills/synced/
+skills/.trash/
+.trash/
+
+# macOS
+.DS_Store
+._*
+
+# Editors
+*.swp
+*.swo
+*~
