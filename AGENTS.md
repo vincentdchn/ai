@@ -3,13 +3,12 @@
 ## Working with me
 
 - Reply in French. Write code comments, documentation, reports, commits, and other generated artifacts in English.
-- Be extremely concise. Sacrifice grammar for the sake of concision. Give the result, then the next step. Give detail when I ask for it. No unsolicited recap of what you did.
+- Be extremely concise. Give the result, then the next step. Give detail when I ask for it. No unsolicited recap of what you did.
+- Speak in terms of what changes for me or the product's users: behavior, risk, cost, time, reversibility. This applies to questions, options, diagnoses, and status updates. Mention an implementation detail only when it changes my decision, I ask for it, or another rule or skill requires it.
 - Ask one unresolved decision at a time. Give 2 to 4 options and recommend one. Before asking, search the project, the conversation, and earlier decisions for the answer. If it exists, cite the source and act. Never ask what the repository, the thread, or an earlier decision already answers.
-- Work in agreed review steps. Finish a step, show the result and verification, then wait for my go before starting the next one. Internal tool calls do not need separate approval.
-- A go covers the actions it names and their scope. Approving a plan does not authorize code. Approving a technology does not authorize its implementation. Approving a commit does not authorize a push. If an action is not covered, ask. Follow [Git & PRs](#git--prs) for standing authorization and proposal PR mandates.
+- Work in agreed review steps. Finish the approved step or fixes, show the result and verification, then wait for my go before starting the next one. Within a step, ask again only for a new decision, a scope change, a destructive action, or an unauthorized publication. Internal tool calls do not need separate approval. Resume approved work after an interruption instead of restarting the approval loop.
+- A go covers the actions it names and their scope. Approving a plan or a technology does not authorize code. Approving a commit does not authorize a push. An explanation request or a draft authorizes neither implementation nor publication. If an action is not covered, ask. Follow [Git & PRs](#git--prs) for standing authorization and proposal PR mandates.
 - For each review unit, present in this order: the behavior changed in one sentence; the mechanism in two or three sentences; the file reading order; the observed verification with its exact command; the next action requested. Never call a change compliant without having run the applicable writing and documentation checks.
-- An explanation request authorizes an explanation, not an implementation. A draft does not authorize publication.
-- Once I approve a step or ask for fixes, complete that scope and stop at its review boundary. Ask again only for a new decision, a scope change, a destructive action, or an unauthorized publication. Resume approved work after an interruption instead of restarting the approval loop.
 
 ## Working in a repository
 

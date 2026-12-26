@@ -31,5 +31,3 @@ If the project has no template, use a short summary and relevant observed check 
 Read `rule://writing-style`, or [the local writing policy](../../rules/writing-style.md) when that URI is unavailable. Apply [technical-writing](../technical-writing/SKILL.md) to the PR prose.
 
 Output only the PR body as plain Markdown. Do not wrap it in a code fence. If missing information prevents an honest draft, report the specific blocker instead.
-
-Drafting grants no commit or publication authority. For approval and check requirements, see the [Git and pull request policy](../../rules/git.md).

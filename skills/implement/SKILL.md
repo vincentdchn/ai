@@ -1,7 +1,7 @@
 ---
 name: implement
 description: Implement an agreed task using the target project's patterns, checks, and user review checkpoints.
-skills: run-and-fix, audit, pr-description
+skills: pr-description
 ---
 
 # Implement
@@ -19,32 +19,26 @@ Use `/implement <task>` to plan, implement, check, and review a change. Follow t
 
 Describe the affected files, behavior changes, risks, and checks. Order work by actual dependencies.
 
-Wait for plan approval before implementing. If the user already approved a plan, use it without another approval round. Preserve every agreed step and review checkpoint. Ask before changes that materially alter the approved scope.
+Wait for plan approval before implementing. If the user already approved a plan, use it without another approval round.
 
 ## Implement the agreed step
 
 - Reuse local patterns and keep the change within scope.
 - Update affected callers, tests, and documentation.
 - Choose delegation only when independent work warrants it. No fixed agent pipeline or architectural sequence is required.
-- Stop at the user's agreed review checkpoints.
+- Stop at the user's agreed review checkpoints, as defined in the [personal instructions](../../AGENTS.md#working-with-me).
 
 ## Check and review
 
-1. Use [run-and-fix](../run-and-fix/SKILL.md) for the applicable project checks when verification is authorized.
-2. Review the scoped diff against the task and local conventions. Use [audit](../audit/SKILL.md) when an independent review is useful or requested.
+1. Run the applicable project checks under the [verification policy](../../rules/verification.md). After three failed attempts to fix the same check, stop and report it.
+2. Review the scoped diff against the task and local conventions. Use the `code-reviewer` agent or the host's review command when an independent review is useful or requested.
 3. Fix findings within the approved scope. Rerun checks affected by each fix before claiming success.
 4. Present the diff, observed check results, review findings, and limitations.
 
-A failed or unrun required check blocks the step it gates. An audit pass cannot clear that block. Never weaken tests or checks to obtain a pass.
+A failed or unrun required check blocks the step it gates. A review pass cannot clear that block.
 
-## Keep authorization separate
+## Hand off
 
-Follow the [Git and pull request policy](../../rules/git.md). If that policy is unavailable, use these defaults:
+Follow the [Git and pull request policy](../../rules/git.md) before committing, pushing, or opening a PR. Draft a PR body with [pr-description](../pr-description/SKILL.md) when requested.
 
-- Plan approval authorizes implementation, not a commit.
-- Show the diff and verification before requesting explicit commit approval.
-- Commit only approved changes, then stop for the user's next instruction.
-- Pushes and PR creation require explicit publication approval.
-- Draft a PR body with [pr-description](../pr-description/SKILL.md) when requested. Drafting does not authorize publication.
-
-Apply the [documentation policy](../../rules/documentation.md) and [verification policy](../../rules/verification.md). Read `rule://writing-style` before writing, or use [the local writing policy](../../rules/writing-style.md) when that URI is unavailable.
+Apply the [documentation policy](../../rules/documentation.md). Read `rule://writing-style` before writing, or use [the local writing policy](../../rules/writing-style.md) when that URI is unavailable.
